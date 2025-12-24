@@ -232,6 +232,13 @@
                 <version>${ruoyi.version}</version>
             </dependency>
 
+            <!-- 订单模块-->
+            <dependency>
+                <groupId>com.ruoyi</groupId>
+                <artifactId>ruoyi-demand</artifactId>
+                <version>${ruoyi.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -244,6 +251,7 @@
         <module>ruoyi-common</module>
         <module>ruoyi-attendance</module>
         <module>ruoyi-order</module>
+        <module>ruoyi-demand</module>
     </modules>
     <packaging>pom</packaging>
 

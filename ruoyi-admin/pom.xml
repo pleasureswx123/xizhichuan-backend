@@ -73,6 +73,12 @@
             <artifactId>ruoyi-order</artifactId>
         </dependency>
 
+        <!-- 订单模块-->
+        <dependency>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-demand</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
