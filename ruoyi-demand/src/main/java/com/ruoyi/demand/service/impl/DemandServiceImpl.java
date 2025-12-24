@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.demand.mapper.DemandMapper;
 import com.ruoyi.demand.domain.Demand;
+import com.ruoyi.demand.domain.vo.DemandWithProductsVO;
 import com.ruoyi.demand.service.IDemandService;
 
 /**
@@ -84,7 +85,7 @@ public class DemandServiceImpl implements IDemandService
 
     /**
      * 删除需求表信息
-     * 
+     *
      * @param id 需求表主键
      * @return 结果
      */
@@ -92,5 +93,17 @@ public class DemandServiceImpl implements IDemandService
     public int deleteDemandById(Long id)
     {
         return demandMapper.deleteDemandById(id);
+    }
+
+    /**
+     * 查询需求及商品信息列表
+     *
+     * @param demand 需求表
+     * @return 需求及商品信息集合
+     */
+    @Override
+    public List<DemandWithProductsVO> selectDemandWithProductsList(Demand demand)
+    {
+        return demandMapper.selectDemandWithProductsList(demand);
     }
 }

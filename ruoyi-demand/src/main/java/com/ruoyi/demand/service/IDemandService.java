@@ -2,6 +2,7 @@ package com.ruoyi.demand.service;
 
 import java.util.List;
 import com.ruoyi.demand.domain.Demand;
+import com.ruoyi.demand.domain.vo.DemandWithProductsVO;
 
 /**
  * 需求表Service接口
@@ -53,9 +54,17 @@ public interface IDemandService
 
     /**
      * 删除需求表信息
-     * 
+     *
      * @param id 需求表主键
      * @return 结果
      */
     public int deleteDemandById(Long id);
+
+    /**
+     * 查询需求及商品信息列表
+     *
+     * @param demand 需求表
+     * @return 需求及商品信息集合
+     */
+    public List<DemandWithProductsVO> selectDemandWithProductsList(Demand demand);
 }

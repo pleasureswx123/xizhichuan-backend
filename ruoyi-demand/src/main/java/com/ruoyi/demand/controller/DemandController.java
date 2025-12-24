@@ -17,6 +17,7 @@ import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.demand.domain.Demand;
+import com.ruoyi.demand.domain.vo.DemandWithProductsVO;
 import com.ruoyi.demand.service.IDemandService;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
@@ -43,6 +44,18 @@ public class DemandController extends BaseController
     {
         startPage();
         List<Demand> list = demandService.selectDemandList(demand);
+        return getDataTable(list);
+    }
+
+    /**
+     * 查询需求及商品信息列表
+     */
+    @PreAuthorize("@ss.hasPermi('demand:demand:list')")
+    @GetMapping("/listWithProducts")
+    public TableDataInfo listWithProducts(Demand demand)
+    {
+        startPage();
+        List<DemandWithProductsVO> list = demandService.selectDemandWithProductsList(demand);
         return getDataTable(list);
     }
 

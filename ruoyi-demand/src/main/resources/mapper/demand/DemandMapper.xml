@@ -98,9 +98,86 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </delete>
 
     <delete id="deleteDemandByIds" parameterType="String">
-        delete from tb_demand where id in 
+        delete from tb_demand where id in
         <foreach item="id" collection="array" open="(" separator="," close=")">
             #{id}
         </foreach>
     </delete>
+
+    <!-- 需求及商品信息结果映射 -->
+    <resultMap type="com.ruoyi.demand.domain.vo.DemandWithProductsVO" id="DemandWithProductsResult">
+        <result property="id"    column="id"    />
+        <result property="demandDate"    column="demand_date"    />
+        <result property="demandNo"    column="demand_no"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="contactName"    column="contact_name"    />
+        <result property="contactPhone"    column="contact_phone"    />
+        <result property="deliveryAddress"    column="delivery_address"    />
+        <result property="planDeliveryDate"    column="plan_delivery_date"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="productCount"    column="product_count"    />
+        <collection property="productList" ofType="Product">
+            <result property="id"    column="product_id"    />
+            <result property="demandId"    column="demand_id"    />
+            <result property="productName"    column="product_name"    />
+            <result property="specification"    column="specification"    />
+            <result property="unit"    column="unit"    />
+            <result property="quantity"    column="quantity"    />
+            <result property="unitPrice"    column="unit_price"    />
+            <result property="amount"    column="amount"    />
+            <result property="createBy"    column="product_create_by"    />
+            <result property="createTime"    column="product_create_time"    />
+            <result property="updateBy"    column="product_update_by"    />
+            <result property="updateTime"    column="product_update_time"    />
+            <result property="remark"    column="product_remark"    />
+        </collection>
+    </resultMap>
+
+    <!-- 查询需求及商品信息列表 -->
+    <select id="selectDemandWithProductsList" parameterType="Demand" resultMap="DemandWithProductsResult">
+        SELECT
+            d.id,
+            d.demand_date,
+            d.demand_no,
+            d.customer_name,
+            d.contact_name,
+            d.contact_phone,
+            d.delivery_address,
+            d.plan_delivery_date,
+            d.create_by,
+            d.create_time,
+            d.update_by,
+            d.update_time,
+            d.remark,
+            (SELECT COUNT(*) FROM tb_product WHERE demand_id = d.id) as product_count,
+            p.id as product_id,
+            p.demand_id,
+            p.product_name,
+            p.specification,
+            p.unit,
+            p.quantity,
+            p.unit_price,
+            p.amount,
+            p.create_by as product_create_by,
+            p.create_time as product_create_time,
+            p.update_by as product_update_by,
+            p.update_time as product_update_time,
+            p.remark as product_remark
+        FROM tb_demand d
+        LEFT JOIN tb_product p ON d.id = p.demand_id
+        <where>
+            <if test="demandDate != null"> and d.demand_date = #{demandDate}</if>
+            <if test="demandNo != null and demandNo != ''"> and d.demand_no = #{demandNo}</if>
+            <if test="customerName != null and customerName != ''"> and d.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="contactName != null and contactName != ''"> and d.contact_name like concat('%', #{contactName}, '%')</if>
+            <if test="contactPhone != null and contactPhone != ''"> and d.contact_phone = #{contactPhone}</if>
+            <if test="deliveryAddress != null and deliveryAddress != ''"> and d.delivery_address = #{deliveryAddress}</if>
+            <if test="planDeliveryDate != null"> and d.plan_delivery_date = #{planDeliveryDate}</if>
+        </where>
+        ORDER BY d.id DESC, p.id ASC
+    </select>
 </mapper>

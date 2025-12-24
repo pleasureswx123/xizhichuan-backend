@@ -2,6 +2,7 @@ package com.ruoyi.demand.mapper;
 
 import java.util.List;
 import com.ruoyi.demand.domain.Demand;
+import com.ruoyi.demand.domain.vo.DemandWithProductsVO;
 
 /**
  * 需求表Mapper接口
@@ -53,9 +54,17 @@ public interface DemandMapper
 
     /**
      * 批量删除需求表
-     * 
+     *
      * @param ids 需要删除的数据主键集合
      * @return 结果
      */
     public int deleteDemandByIds(Long[] ids);
+
+    /**
+     * 查询需求及商品信息列表
+     *
+     * @param demand 需求表
+     * @return 需求及商品信息集合
+     */
+    public List<DemandWithProductsVO> selectDemandWithProductsList(Demand demand);
 }
