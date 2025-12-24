@@ -77,7 +77,12 @@ public class DemandController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody Demand demand)
     {
-        return toAjax(demandService.insertDemand(demand));
+        int rows = demandService.insertDemand(demand);
+        if (rows > 0)
+        {
+            return AjaxResult.success().put("id", demand.getId());
+        }
+        return AjaxResult.error();
     }
 
     /**
