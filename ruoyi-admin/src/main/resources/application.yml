@@ -7,7 +7,7 @@ ruoyi:
   # 版权年份
   copyrightYear: 2025
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
-  profile: D:/ruoyi/uploadPath
+  profile: /Users/shangwenxue/work/xizhichuan/xizhichuan-uploadPath
   # 获取ip地址开关
   addressEnabled: false
   # 验证码类型 math 数字计算 char 字符验证
@@ -131,6 +131,27 @@ xss:
   # 过滤开关
   enabled: true
   # 排除链接（多个用逗号分隔）
-  excludes: /system/notice
+  excludes: /system/notice,/ai/*
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
+# AI配置
+ai:
+  ark:
+    # 火山引擎API Key
+    api-key: bb9a436e-5d55-4968-91c1-3b2eca8c9ef8
+    # API基础URL
+    base-url: https://ark.cn-beijing.volces.com/api/v3
+    # 默认使用的聊天模型
+    model: doubao-1-5-pro-32k-250115
+    # 默认系统提示词文件路径（相对于 classpath）
+    default-system-prompt-file: prompts/story-search-query-generator.md
+    # 图片生成配置
+    image:
+      # 默认使用的图片生成模型
+      model: doubao-seedream-4-5-251128
+      # 默认图片尺寸（可选：1024x1024, 2K, 4K等）
+      size: 2K
+      # 默认是否添加水印
+      watermark: true
+      
